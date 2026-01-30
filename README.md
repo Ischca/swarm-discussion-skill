@@ -39,19 +39,21 @@ Multiple experts launch as independent subagents and engage in "true discussions
 
 ## Installation
 
-### Option 1: One-click install (Recommended)
+### Option 1: One-command install (Recommended)
 
-Add this skill to Claude Code with a single click:
-
-[![Add to Claude Code](https://img.shields.io/badge/Add%20to-Claude%20Code-blue?style=for-the-badge)](https://claude.ai/add-skill?url=https://github.com/Ischca/swarm-discussion-skill)
-
-### Option 2: Manual install via CLI
+Install this skill to Claude Code with a single command:
 
 ```bash
-claude mcp add-skill https://github.com/Ischca/swarm-discussion-skill
+npx add-skill Ischca/swarm-discussion-skill
 ```
 
-### Option 3: Clone to skills directory
+Or using the newer `npx skills` CLI:
+
+```bash
+npx skills add Ischca/swarm-discussion-skill
+```
+
+### Option 2: Clone to skills directory
 
 Clone this repository to `~/.claude/skills/`:
 
