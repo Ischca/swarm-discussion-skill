@@ -1,127 +1,127 @@
-# swarm-discussion 実行例
+# swarm-discussion Example Session
 
-## シナリオ: 「LLMのハルシネーション問題を根本的に解決できるか？」
+## Scenario: "Can LLM Hallucination Be Fundamentally Solved?"
 
-この例では、大規模言語モデルのハルシネーション（幻覚・虚偽生成）問題について、
-複数の専門家ペルソナが議論を行う様子を示します。
+This example demonstrates how multiple expert personas discuss the hallucination
+(false generation) problem in large language models.
 
 ---
 
-## Session 1: 議論の開始
+## Session 1: Starting the Discussion
 
-### ユーザーの入力
+### User Input
 
 ```
-/swarm-discussion "LLMのハルシネーション問題を根本的に解決することは可能か？"
+/swarm-discussion "Is it possible to fundamentally solve the LLM hallucination problem?"
 ```
 
-### Phase 1: 問題定義とペルソナ生成
+### Phase 1: Problem Definition and Persona Generation
 
-**Moderator の分析結果:**
+**Moderator's Analysis:**
 
 ```json
 {
   "analysis": {
     "primaryDomains": [
-      "自然言語処理",
-      "深層学習",
-      "知識表現",
-      "認知科学"
+      "Natural Language Processing",
+      "Deep Learning",
+      "Knowledge Representation",
+      "Cognitive Science"
     ],
     "theoreticalConcepts": [
-      "Transformer アーキテクチャ",
-      "確率的言語モデル",
-      "知識グラフ",
-      "グラウンディング"
+      "Transformer Architecture",
+      "Probabilistic Language Models",
+      "Knowledge Graphs",
+      "Grounding"
     ],
     "practicalAspects": [
       "RAG (Retrieval-Augmented Generation)",
-      "ファインチューニング",
-      "プロンプトエンジニアリング",
-      "出力検証"
+      "Fine-tuning",
+      "Prompt Engineering",
+      "Output Verification"
     ],
     "crossDomainConnections": [
-      "人間の記憶と想起",
-      "科学哲学における真理",
-      "法的な事実認定"
+      "Human Memory and Recall",
+      "Truth in Philosophy of Science",
+      "Legal Fact-Finding"
     ]
   },
   "personas": [
     {
       "id": "nlp-researcher",
-      "name": "NLP研究者",
-      "expertise": ["Transformer", "言語モデル", "事前学習"],
+      "name": "NLP Researcher",
+      "expertise": ["Transformer", "Language Models", "Pre-training"],
       "thinkingStyle": "formal",
-      "bias": "アーキテクチャ改良で解決可能と考える傾向",
+      "bias": "Tends to believe problems can be solved through architecture improvements",
       "keyQuestions": [
-        "モデルは本当に「知っている」と言えるのか？",
-        "学習データの品質はどこまで影響するか？"
+        "Can we really say the model 'knows' something?",
+        "How much does training data quality affect this?"
       ]
     },
     {
       "id": "knowledge-engineer",
-      "name": "知識工学者",
-      "expertise": ["知識グラフ", "オントロジー", "シンボリックAI"],
+      "name": "Knowledge Engineer",
+      "expertise": ["Knowledge Graphs", "Ontology", "Symbolic AI"],
       "thinkingStyle": "analytical",
-      "bias": "構造化知識との統合が必要と考える傾向",
+      "bias": "Tends to believe integration with structured knowledge is necessary",
       "keyQuestions": [
-        "確率的生成と事実性は両立できるか？",
-        "外部知識源との整合性をどう担保するか？"
+        "Can probabilistic generation and factuality coexist?",
+        "How do we ensure consistency with external knowledge sources?"
       ]
     },
     {
       "id": "ml-practitioner",
-      "name": "ML実践者",
-      "expertise": ["RAG", "ファインチューニング", "本番運用"],
+      "name": "ML Practitioner",
+      "expertise": ["RAG", "Fine-tuning", "Production Operations"],
       "thinkingStyle": "pragmatic",
-      "bias": "完璧を目指すより実用的な緩和策を重視",
+      "bias": "Focuses on practical mitigation rather than perfection",
       "keyQuestions": [
-        "どの程度の精度が実用上許容されるか？",
-        "コストと精度のトレードオフは？"
+        "What level of accuracy is acceptable in practice?",
+        "What is the cost-accuracy tradeoff?"
       ]
     },
     {
       "id": "cognitive-scientist",
-      "name": "認知科学者",
-      "expertise": ["人間の記憶", "言語理解", "推論"],
+      "name": "Cognitive Scientist",
+      "expertise": ["Human Memory", "Language Understanding", "Reasoning"],
       "thinkingStyle": "creative",
-      "bias": "人間認知との比較から洞察を得ようとする",
+      "bias": "Seeks insights from comparisons with human cognition",
       "keyQuestions": [
-        "人間もハルシネーションするのでは？",
-        "「正しさ」の定義自体を問い直すべきか？"
+        "Don't humans hallucinate too?",
+        "Should we reconsider the definition of 'correctness' itself?"
       ]
     }
   ],
   "problemDefinition": {
-    "statement": "大規模言語モデルが事実と異なる内容を自信を持って生成する「ハルシネーション」問題を、根本的に解決することは可能か",
+    "statement": "Is it possible to fundamentally solve the 'hallucination' problem where large language models confidently generate content that differs from facts?",
     "scope": {
       "includes": [
-        "事実に関するハルシネーション",
-        "技術的解決策",
-        "理論的限界"
+        "Factual hallucinations",
+        "Technical solutions",
+        "Theoretical limitations"
       ],
       "excludes": [
-        "意図的な虚偽生成（jailbreaking）",
-        "主観的・価値判断的な内容"
+        "Intentional false generation (jailbreaking)",
+        "Subjective/value-based content"
       ]
     },
-    "successCriteria": "ハルシネーションを完全に排除できるか、それが不可能なら何が根本的な障壁かを明らかにする"
+    "successCriteria": "Determine whether hallucination can be completely eliminated, or if not, clarify what the fundamental barriers are"
   },
   "initialTopics": [
     {
       "id": 1,
-      "topic": "ハルシネーションの定義と分類",
-      "rationale": "まず問題の範囲を明確にする必要がある"
+      "topic": "Definition and Classification of Hallucination",
+      "rationale": "Need to first clarify the scope of the problem"
     },
     {
       "id": 2,
-      "topic": "現行アプローチの限界",
-      "rationale": "既存の解決策がなぜ不十分かを理解する"
+      "topic": "Limitations of Current Approaches",
+      "rationale": "Understand why existing solutions are insufficient"
     },
     {
       "id": 3,
-      "topic": "理論的限界は存在するか",
-      "rationale": "根本解決の可能性自体を問う"
+      "topic": "Do Theoretical Limitations Exist?",
+      "rationale": "Question the very possibility of fundamental resolution"
     }
   ]
 }
@@ -129,238 +129,237 @@
 
 ---
 
-## Session 1, Round 1: 初期見解
+## Session 1, Round 1: Initial Views
 
-### NLP研究者
+### NLP Researcher
 
-> ハルシネーションは、モデルが訓練データから学習したパターンを不適切に一般化することで生じます。これは本質的に、確率的言語モデルが「尤もらしさ」を最適化しているため、「真実性」とは別の目的関数を持っていることに起因します。
+> Hallucination occurs when models inappropriately generalize patterns learned from training data. This is fundamentally because probabilistic language models optimize for "plausibility," which is a different objective function from "truthfulness."
 >
-> 根本解決のためには、目的関数自体を変える必要があります。単純な次トークン予測から、事実性を明示的に組み込んだ目的関数への移行が考えられます。
+> For fundamental resolution, we need to change the objective function itself. A transition from simple next-token prediction to an objective function that explicitly incorporates factuality could be considered.
 
-### 知識工学者
+### Knowledge Engineer
 
-> 私は、現在のLLMアーキテクチャは「知識を持っている」のではなく「パターンを記憶している」に過ぎないと考えます。真の解決には、明示的な知識表現との統合が不可欠です。
+> I believe that current LLM architectures don't "have knowledge" but merely "memorize patterns." True resolution requires integration with explicit knowledge representation.
 >
-> 知識グラフとの連携、推論過程の透明化、出典の追跡が必要です。ただし、これは現在のend-to-endアプローチとは相容れない可能性があります。
+> We need knowledge graph integration, transparency in reasoning processes, and source tracking. However, this may be incompatible with current end-to-end approaches.
 
-### ML実践者
+### ML Practitioner
 
-> 実務の観点から言えば、ハルシネーションを「ゼロにする」ことは現実的ではありません。重要なのは：
-> 1. ハルシネーションの発生確率を下げる
-> 2. ハルシネーションを検出する仕組み
-> 3. 影響を最小化する運用設計
+> From a practical standpoint, reducing hallucination to "zero" is not realistic. What matters is:
+> 1. Reducing the probability of hallucination occurrence
+> 2. Having mechanisms to detect hallucination
+> 3. Operational design that minimizes impact
 >
-> RAGは有効ですが万能ではありません。検索結果自体が間違っていたり、モデルが検索結果を無視することもあります。
+> RAG is effective but not a silver bullet. Search results themselves can be wrong, or the model may ignore search results.
 
-### 認知科学者
+### Cognitive Scientist
 
-> 興味深い前提の問い直しをさせてください。人間も「ハルシネーション」します。記憶の改変、確証バイアス、事後的な辻褄合わせ。私たちはそれを「嘘」とは呼びません。
+> Let me question an interesting premise. Humans also "hallucinate." Memory alteration, confirmation bias, post-hoc rationalization. We don't call that "lying."
 >
-> 問題は、LLMが「自信満々に」間違うことかもしれません。つまり、内容の問題ではなく、不確実性の表現の問題かもしれません。
+> The problem might be that LLMs make mistakes "confidently." In other words, it might not be about the content, but about expressing uncertainty.
 
 ### Contrarian
 
-> 皆さんの議論には共通の前提があります：「ハルシネーションは問題である」という前提です。
+> There's a common assumption in everyone's discussion: that "hallucination is a problem."
 >
-> しかし、創造的タスクにおいて、事実に縛られない生成は「機能」とも言えます。
+> However, in creative tasks, generation unconstrained by facts could be called a "feature."
 >
-> また、「根本解決」という言葉自体を問い直すべきです。物理学でも不確定性は排除できません。LLMのハルシネーションは、確率的システムの本質的な性質かもしれません。
+> Also, we should question the phrase "fundamental resolution" itself. Even in physics, uncertainty cannot be eliminated. LLM hallucination might be an essential property of probabilistic systems.
 
 ### Cross-Domain Thinker
 
-> 法学の分野では「立証責任」という概念があります。主張する側が証拠を示す義務を負う。
+> In law, there's a concept called "burden of proof." The party making a claim bears the obligation to present evidence.
 >
-> LLMに応用すると、「生成した内容の出典を示す義務」を組み込むアプローチが考えられます。出典を示せない場合は、その旨を明示する。
+> Applied to LLMs, we could consider an approach that "requires showing sources for generated content." If sources cannot be shown, that should be explicitly stated.
 >
-> これは免疫システムにも似ています。体は「自己」と「非自己」を区別する仕組みを持っています。LLMにも「確実に知っていること」と「推測」を区別する仕組みが必要かもしれません。
+> This is also similar to the immune system. The body has mechanisms to distinguish "self" from "non-self." LLMs might need a mechanism to distinguish "what they certainly know" from "speculation."
 
 ---
 
-### Moderator の整理
+### Moderator's Summary
 
-**合意点:**
-- ハルシネーションは確率的言語モデルの本質的な性質に関連している
-- 「根本解決」の定義自体が議論の余地がある
-- 実用上は完全排除より緩和と検出が現実的
+**Points of Agreement:**
+- Hallucination is related to essential properties of probabilistic language models
+- The definition of "fundamental resolution" itself is debatable
+- Practically, mitigation and detection are more realistic than complete elimination
 
-**対立点:**
-- アーキテクチャ変更で解決可能か vs 本質的限界か
-- ハルシネーションは「問題」か「特性」か
+**Points of Disagreement:**
+- Whether architecture changes can solve it vs. whether there are fundamental limitations
+- Whether hallucination is a "problem" or a "characteristic"
 
-**新たに生まれた問い:**
-- 不確実性の適切な表現方法とは？
-- 「出典義務」アプローチは実装可能か？
-- 人間のハルシネーションとの比較から何が学べるか？
+**New Questions Raised:**
+- What is the appropriate way to express uncertainty?
+- Is the "source obligation" approach implementable?
+- What can we learn from comparison with human hallucination?
 
 ---
 
-## Session 1, Round 2: 深堀り「理論的限界は存在するか？」
+## Session 1, Round 2: Deep Dive "Do Theoretical Limitations Exist?"
 
 ### Moderator
 
-> 次の論点として「理論的限界は存在するか？」を深堀りします。
-> 確率的言語モデルにおいて、ハルシネーションを原理的に排除することは可能なのか、
-> それとも数学的・計算論的な限界が存在するのかを議論してください。
+> As the next topic, let's deep dive into "Do Theoretical Limitations Exist?"
+> Can hallucination be eliminated in principle from probabilistic language models,
+> or do mathematical/computational limitations exist?
 
-### NLP研究者
+### NLP Researcher
 
-> 確率的言語モデルの数学的構造を考えると、以下の限界が考えられます：
+> Considering the mathematical structure of probabilistic language models, the following limitations are conceivable:
 >
-> 1. **エントロピーの問題**: 言語は本質的に曖昧で、同じ文脈から複数の続きが自然に生成されうる。正解が一意でない。
+> 1. **Entropy Problem**: Language is inherently ambiguous, and multiple continuations can naturally be generated from the same context. There is no unique correct answer.
 >
-> 2. **訓練データの限界**: 世界のすべての事実をカバーする訓練データは存在しない。未知の事実に対しては必然的に「推測」が入る。
+> 2. **Training Data Limitations**: No training data exists that covers all facts in the world. For unknown facts, "guessing" necessarily occurs.
 >
-> 3. **パラメトリック vs ノンパラメトリック**: 現在のLLMはパラメトリックモデルであり、知識は重みに圧縮されている。この圧縮過程で情報損失が起きる。
+> 3. **Parametric vs Non-parametric**: Current LLMs are parametric models where knowledge is compressed into weights. Information loss occurs during this compression process.
 >
-> ただし、これらは「現在のアーキテクチャ」の限界であり、「原理的に不可能」とは異なります。
+> However, these are limitations of "current architecture" and differ from "fundamentally impossible."
 
-### 知識工学者
+### Knowledge Engineer
 
-> 私はより強い主張をします。ゲーデルの不完全性定理を考えてください。十分に複雑な形式システムは、自己言及的な真理を扱えない。
+> I'll make a stronger claim. Consider Gödel's incompleteness theorem. Sufficiently complex formal systems cannot handle self-referential truths.
 >
-> 言語モデルも同様に、「自分の知識の限界を正確に把握する」ことは原理的に困難かもしれません。
+> Similarly, language models may find it fundamentally difficult to "accurately grasp the limits of their own knowledge."
 >
-> また、フレーム問題があります。何が関連する知識かを判断するには、無限の背景知識が必要になりえます。
+> Also, there's the frame problem. Determining what knowledge is relevant may require infinite background knowledge.
 
 ### Contrarian
 
-> ちょっと待ってください。ゲーデルの不完全性定理をここで持ち出すのは飛躍があります。
+> Wait a moment. Bringing up Gödel's incompleteness theorem here is a leap.
 >
-> 不完全性定理は「すべての真なる命題を証明できるシステムは存在しない」ですが、
-> 私たちが求めているのは「すべての生成が正しい」ことではなく、「間違っていることを生成しない」ことです。
+> The incompleteness theorem states "no system can prove all true propositions," but
+> what we're asking for is not "all generations are correct" but "not generating things that are wrong."
 >
-> これは異なる問題です。
+> These are different problems.
 >
-> むしろ問うべきは：**保守的な戦略（知らないことは言わない）を取ることは原理的に可能か？**
+> Rather, what we should ask is: **Is it fundamentally possible to take a conservative strategy (not saying what we don't know)?**
 
-### 認知科学者
+### Cognitive Scientist
 
-> 「知っていること」と「知らないこと」の境界自体が曖昧なのが問題です。
+> The problem is that the boundary between "what we know" and "what we don't know" is itself ambiguous.
 >
-> 人間の認知でも、**メタ認知（自分の知識について知ること）**は非常に難しいタスクです。
-> 人間は自信過剰であることが多く、「知らない」と正確に判断できません。
+> Even in human cognition, **metacognition (knowing about one's own knowledge)** is a very difficult task.
+> Humans are often overconfident and cannot accurately judge "I don't know."
 >
-> LLMにメタ認知を求めることは、人間にとっても難しいことを求めていることになります。
+> Asking LLMs for metacognition is asking for something difficult even for humans.
 >
-> ただし、これは「不可能」ではなく「難しい」という話かもしれません。
+> However, this is perhaps "difficult" rather than "impossible."
 
 ### Cross-Domain Thinker
 
-> 医学の世界では「偽陰性」と「偽陽性」のトレードオフがあります。
+> In medicine, there's a tradeoff between "false negatives" and "false positives."
 >
-> - 偽陽性を減らす（言わないことを増やす）→ 有用性が下がる
-> - 偽陰性を減らす（たくさん言う）→ ハルシネーションが増える
+> - Reduce false positives (say less) → Usefulness decreases
+> - Reduce false negatives (say more) → Hallucination increases
 >
-> 完全な診断は原理的に不可能ですが、**ベイズ推論**を使って事後確率を更新し、
-> 判断のしきい値を調整することで、実用的な精度を達成しています。
+> Perfect diagnosis is fundamentally impossible, but by using **Bayesian inference** to update posterior probabilities and adjusting decision thresholds, practical accuracy is achieved.
 >
-> LLMでも同様のアプローチが可能かもしれません。
-> **確信度を出力し、しきい値を調整可能にする**。
+> A similar approach might be possible for LLMs.
+> **Output confidence and make thresholds adjustable.**
 
-### ML実践者
+### ML Practitioner
 
-> 実装の観点から補足します。
+> Let me add from an implementation perspective.
 >
-> 現在のLLMは確信度（confidence）を出力できますが、それは**キャリブレーションされていない**ことが多いです。
-> つまり、90%の確信度で言ったことが実際に90%正しいわけではない。
+> Current LLMs can output confidence, but it is often **not calibrated.**
+> That is, what is said with 90% confidence is not actually 90% correct.
 >
-> **キャリブレーション**は技術的に改善可能な領域です。
-> これは「原理的限界」ではなく「エンジニアリング課題」だと考えます。
+> **Calibration** is a technically improvable area.
+> I consider this an "engineering challenge" rather than a "fundamental limitation."
 >
-> ただし、訓練データにないドメイン外の事実については、
-> 確信度すら正しく推定できない可能性があります。
+> However, for out-of-domain facts not in the training data,
+> there's a possibility that even confidence cannot be correctly estimated.
 
 ---
 
-### Moderator の整理
+### Moderator's Summary
 
-**この論点での発見:**
+**Discoveries on This Topic:**
 
-1. **原理的限界の候補**
-   - メタ認知の難しさ（自分の知識の限界を知ること）
-   - 訓練データ外への一般化の限界
-   - 圧縮（パラメトリック化）による情報損失
+1. **Candidates for Fundamental Limitations**
+   - Difficulty of metacognition (knowing the limits of one's knowledge)
+   - Limitations in generalizing outside training data
+   - Information loss through compression (parametrization)
 
-2. **技術的に改善可能な領域**
-   - 確信度のキャリブレーション
-   - 保守的戦略の実装（不確かなら言わない）
-   - 外部知識源との照合
+2. **Technically Improvable Areas**
+   - Confidence calibration
+   - Implementation of conservative strategies (don't say when uncertain)
+   - Verification against external knowledge sources
 
-3. **未解決の問い**
-   - 「知らない」を正確に判断できるシステムは実現可能か？
-   - Contrarianの指摘：「間違いを言わない」は「すべて正しい」より達成しやすいのか？
+3. **Unresolved Questions**
+   - Is a system that can accurately judge "I don't know" achievable?
+   - Contrarian's point: Is "not saying wrong things" more achievable than "everything is correct"?
 
-**次のステップの提案:**
-- 「保守的戦略」の実現可能性を深堀りする
-- または、確信度キャリブレーションの具体的手法を議論する
+**Proposed Next Steps:**
+- Deep dive into the feasibility of "conservative strategies"
+- Or discuss concrete methods for confidence calibration
 
 ---
 
-## Session 1: チェックポイント
+## Session 1: Checkpoint
 
-### Historian による要約
+### Historian's Summary
 
 ```markdown
-# Discussion: LLMのハルシネーション問題
+# Discussion: LLM Hallucination Problem
 
-## 議論状態
+## Discussion State
 - Session: 1
 - Rounds: 2
 - Phase: Deep Dive
 - Status: Active
 
-## これまでの主な進展
+## Key Progress So Far
 
-### Round 1: 初期見解
-- 各専門家が異なる角度から問題を提起
-- 「ハルシネーションは問題か特性か」という根本的な問いが浮上
-- 人間認知との比較が有効な視点として提示された
+### Round 1: Initial Views
+- Each expert raised the problem from different angles
+- The fundamental question "Is hallucination a problem or a characteristic?" emerged
+- Comparison with human cognition was presented as a valuable perspective
 
-### Round 2: 理論的限界
-- 原理的限界の候補としてメタ認知の難しさが指摘された
-- ただし、これは「不可能」ではなく「難しい」という議論あり
-- 技術的に改善可能な領域（キャリブレーション等）が特定された
-- Contrarianから重要な問い直し：「間違いを言わない」戦略の可能性
+### Round 2: Theoretical Limitations
+- Difficulty of metacognition was pointed out as a candidate for fundamental limitation
+- However, discussion that this is "difficult" rather than "impossible"
+- Technically improvable areas (calibration, etc.) were identified
+- Important reframe from Contrarian: Possibility of "conservative strategy"
 
-## 発見された洞察
+## Discovered Insights
 
-1. ハルシネーションは確率的モデルの本質的性質だが、
-   それが「排除不可能」を意味するかは未確定
+1. Hallucination is an essential property of probabilistic models, but
+   whether that means "cannot be eliminated" is undetermined
 
-2. 確信度のキャリブレーションは技術的課題として取り組み可能
+2. Confidence calibration can be addressed as a technical challenge
 
-3. 「保守的戦略」（不確かなら言わない）のアプローチは
-   有用性とのトレードオフがある
+3. The "conservative strategy" approach (don't say when uncertain)
+   has a tradeoff with usefulness
 
-## 未解決の問い
+## Unresolved Questions
 
-1. 保守的戦略は実装可能か？有用性を維持できるか？
-2. メタ認知をシステムに組み込むことは可能か？
-3. キャリブレーションはドメイン外でも機能するか？
+1. Is a conservative strategy implementable? Can usefulness be maintained?
+2. Is it possible to incorporate metacognition into a system?
+3. Does calibration work even out-of-domain?
 
-## 各参加者の現在の立場
+## Current Positions of Participants
 
-| 参加者 | 立場 |
-|--------|------|
-| NLP研究者 | 目的関数の変更で改善可能 |
-| 知識工学者 | 明示的知識表現との統合が必要 |
-| ML実践者 | 緩和と検出の組み合わせが現実的 |
-| 認知科学者 | メタ認知の問題として捉え直すべき |
-| Contrarian | 保守的戦略の可能性を探るべき |
-| Cross-Domain | キャリブレーションとしきい値調整 |
+| Participant | Position |
+|-------------|----------|
+| NLP Researcher | Improvement possible through changing objective function |
+| Knowledge Engineer | Integration with explicit knowledge representation needed |
+| ML Practitioner | Combination of mitigation and detection is realistic |
+| Cognitive Scientist | Should be reframed as a metacognition problem |
+| Contrarian | Should explore possibility of conservative strategy |
+| Cross-Domain | Calibration and threshold adjustment |
 
-## 次回への課題
+## Issues for Next Session
 
-1. 「保守的戦略」の具体的な実装方法を議論
-2. 有用性と安全性のトレードオフを定量的に考える
-3. 既存研究のレビュー（Constitutional AI, RLHF, RAG等）
+1. Discuss concrete implementation methods for "conservative strategy"
+2. Think quantitatively about usefulness vs. safety tradeoff
+3. Review existing research (Constitutional AI, RLHF, RAG, etc.)
 ```
 
 ---
 
-## Session 2: 議論の再開
+## Session 2: Resuming Discussion
 
-### ユーザーの入力
+### User Input
 
 ```
 /swarm-discussion --continue llm-hallucination
@@ -368,87 +367,87 @@
 
 ### Moderator
 
-> 議論を再開します。
+> Resuming the discussion.
 >
-> 前回のサマリーを確認しました。主な進展として：
-> - ハルシネーションの原理的限界について議論
-> - 技術的に改善可能な領域を特定
-> - 「保守的戦略」という新しいアプローチが提案された
+> I've reviewed the previous summary. Key progress:
+> - Discussed fundamental limitations of hallucination
+> - Identified technically improvable areas
+> - New approach of "conservative strategy" was proposed
 >
-> 今回は、前回のContrarianの提案を深堀りします：
+> This time, we'll deep dive into Contrarian's proposal:
 >
-> **論点: 「保守的戦略」は実現可能か？有用性を維持できるか？**
+> **Topic: Is "conservative strategy" achievable? Can usefulness be maintained?**
 >
-> 「知らないことは言わない」というアプローチについて、
-> 技術的な実現可能性と、有用性とのトレードオフを議論しましょう。
+> Let's discuss the technical feasibility of the "don't say what you don't know" approach
+> and the tradeoff with usefulness.
 
-（以下、議論が続く...）
+(Discussion continues...)
 
 ---
 
-## 最終的な成果物（例）
+## Final Artifacts (Example)
 
 ### insights.md
 
 ```markdown
-# 発見された洞察
+# Discovered Insights
 
-## Insight #1: メタ認知の中心性
-ハルシネーション問題の核心は「自分の知識の限界を知ること」（メタ認知）にある。
-これは人間にとっても難しい課題であり、AIシステムにとっても容易ではない。
+## Insight #1: Centrality of Metacognition
+The core of the hallucination problem is "knowing the limits of one's knowledge" (metacognition).
+This is a difficult task even for humans, and not easy for AI systems either.
 
-- 確信度: 高
-- 発見: Round 2
-- 貢献者: 認知科学者, 知識工学者
+- Confidence: High
+- Discovery: Round 2
+- Contributors: Cognitive Scientist, Knowledge Engineer
 
-## Insight #2: 二層アプローチの可能性
-「生成」と「検証」を分離する二層アプローチが有望。
-- 第一層: 自由に生成（現在のLLM）
-- 第二層: 外部知識源との照合、確信度評価
+## Insight #2: Possibility of Two-Layer Approach
+A two-layer approach separating "generation" and "verification" is promising.
+- Layer 1: Generate freely (current LLMs)
+- Layer 2: Verify against external knowledge sources, evaluate confidence
 
-これはRAGの拡張版として実装可能。
+This can be implemented as an extension of RAG.
 
-- 確信度: 中
-- 発見: Round 4
-- 貢献者: ML実践者, 知識工学者
+- Confidence: Medium
+- Discovery: Round 4
+- Contributors: ML Practitioner, Knowledge Engineer
 
-## Insight #3: 完全排除は不可能だが意味のある改善は可能
-「ゼロハルシネーション」は原理的に困難だが、
-- 検出可能性の向上
-- 影響の軽減
-- ユーザーへの不確実性の伝達
-これらにより、実用上の問題は大幅に軽減可能。
+## Insight #3: Complete Elimination Is Impossible But Meaningful Improvement Is Possible
+"Zero hallucination" is fundamentally difficult, but:
+- Improved detectability
+- Impact mitigation
+- Communicating uncertainty to users
+These can significantly reduce practical problems.
 
-- 確信度: 高
-- 発見: Round 3
-- 貢献者: 全員の合意
+- Confidence: High
+- Discovery: Round 3
+- Contributors: Consensus of all participants
 ```
 
 ### open-questions.md
 
 ```markdown
-# 未解決の問い
+# Unresolved Questions
 
-## Question #1: ドメイン外のメタ認知
-訓練データにないドメインについて、モデルは「知らない」と認識できるか？
-現在の手法（キャリブレーション等）はドメイン内でしか検証されていない。
+## Question #1: Out-of-Domain Metacognition
+Can models recognize "I don't know" for domains not in the training data?
+Current methods (calibration, etc.) have only been validated in-domain.
 
-- 提起: Round 5
-- 次のステップ: ドメイン外評価ベンチマークの調査
+- Raised: Round 5
+- Next Step: Survey out-of-domain evaluation benchmarks
 
-## Question #2: 有用性との最適なトレードオフ
-保守的すぎると有用性が下がる。
-どの程度の「リスク許容」が適切かは、アプリケーションに依存する。
-これをどう設計するか？
+## Question #2: Optimal Tradeoff with Usefulness
+Being too conservative reduces usefulness.
+What level of "risk tolerance" is appropriate depends on the application.
+How do we design this?
 
-- 提起: Round 6
-- 次のステップ: 具体的なユースケースでのシミュレーション
+- Raised: Round 6
+- Next Step: Simulation with concrete use cases
 ```
 
 ---
 
-この例は、swarm-discussion がどのように進行し、
-どのような成果物を生成するかを示しています。
+This example shows how swarm-discussion progresses and
+what kind of artifacts it generates.
 
-実際の議論では、より多くのラウンドを経て、
-より深い洞察に到達することが期待されます。
+In actual discussions, going through more rounds would be expected
+to reach deeper insights.

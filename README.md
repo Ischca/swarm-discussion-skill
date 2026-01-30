@@ -1,19 +1,19 @@
 # swarm-discussion
 
-**チームベース + メッセージングによるマルチエージェント議論スキル for Claude Code**
+**Team-based + Messaging Multi-Agent Discussion Skill for Claude Code**
 
-複数の専門家が独立したsubagentとして起動し、メッセージングで相互に反論・補足し合う「真の議論」を実現します。
+Multiple experts launch as independent subagents and engage in "true discussions" through messaging, challenging and supplementing each other.
 
-## 特徴
+## Features
 
-- **チームベースアーキテクチャ**: Teammate API でチームを構成
-- **メッセージングによる対話**: 専門家同士が直接やり取り
-- **発言→反論→再反論**: 単なる並列発言ではなく、真の議論
-- **動的専門家生成**: テーマに応じて適切な専門家を自動定義
-- **完全な証跡保存**: 全メッセージを時系列で保存
-- **ユーザー参加型**: 方向性確認に `AskUserQuestion` を活用
+- **Team-based Architecture**: Compose teams using the Teammate API
+- **Messaging-based Dialogue**: Experts communicate directly with each other
+- **Statement → Rebuttal → Counter-rebuttal**: True discussion, not just parallel statements
+- **Dynamic Expert Generation**: Automatically define appropriate experts based on the topic
+- **Complete Evidence Preservation**: Save all messages chronologically
+- **User Participation**: Use `AskUserQuestion` for direction confirmation
 
-## アーキテクチャ
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -30,96 +30,110 @@
 │                              │                                   │
 │                    ┌─────────▼─────────┐                         │
 │                    │    Moderator      │                         │
-│                    │  - 論点提示       │                         │
-│                    │  - 議論調整       │                         │
-│                    │  - 収束判断       │                         │
+│                    │  - Present topics │                         │
+│                    │  - Facilitate     │                         │
+│                    │  - Convergence    │                         │
 │                    └───────────────────┘                         │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-## インストール
+## Installation
 
-このリポジトリを `.claude/skills/` 配下にクローン:
+### Option 1: One-click install (Recommended)
+
+Add this skill to Claude Code with a single click:
+
+[![Add to Claude Code](https://img.shields.io/badge/Add%20to-Claude%20Code-blue?style=for-the-badge)](https://claude.ai/add-skill?url=https://github.com/Ischca/swarm-discussion-skill)
+
+### Option 2: Manual install via CLI
+
+```bash
+claude mcp add-skill https://github.com/Ischca/swarm-discussion-skill
+```
+
+### Option 3: Clone to skills directory
+
+Clone this repository to `~/.claude/skills/`:
 
 ```bash
 cd ~/.claude/skills
 git clone https://github.com/Ischca/swarm-discussion-skill.git swarm-discussion
 ```
 
-または、`.claude/skills/swarm-discussion/` ディレクトリに `SKILL.md` を配置してください。
+Or manually place `SKILL.md` in `~/.claude/skills/swarm-discussion/`.
 
-## 使用方法
+## Usage
 
 ```
-/swarm-discussion "マイクロサービスのトランザクション管理"
+/swarm-discussion "Microservice Transaction Management"
 ```
 
-### 議論フロー
+### Discussion Flow
 
-1. **初期化**: テーマを分析し、適切な専門家を動的に定義
-2. **ユーザー確認**: 専門家構成を確認
-3. **ラウンド実行**:
-   - Moderator: 論点を提示
-   - 動的専門家: 初期発言（並列）
-   - Contrarian: 反論
-   - 動的専門家: 再反論
-   - Cross-Domain: 異分野視点
-   - Moderator: 収束・整理
-4. **次のアクション確認**: 深堀り / 別論点 / 統合 / 中断
-5. **統合フェーズ**: 議論全体をまとめて成果物を生成
+1. **Initialization**: Analyze theme and dynamically define appropriate experts
+2. **User Confirmation**: Confirm expert composition
+3. **Round Execution**:
+   - Moderator: Present topic
+   - Dynamic Experts: Initial statements (parallel)
+   - Contrarian: Rebuttals
+   - Dynamic Experts: Counter-rebuttals
+   - Cross-Domain: Alternative perspective
+   - Moderator: Convergence/synthesis
+4. **Next Action Confirmation**: Deep dive / Different topic / Synthesize / Pause
+5. **Synthesis Phase**: Summarize the entire discussion and generate artifacts
 
-## 固定ロール
+## Fixed Roles
 
-| ロール | 役割 |
-|--------|------|
-| **Moderator** | 議論進行、論点提示、収束判断 |
-| **Historian** | 発言記録、統合、要約生成 |
-| **Contrarian** | 前提を疑う、反論を提示 |
-| **Cross-Domain** | 異分野からのアナロジー |
+| Role | Responsibility |
+|------|----------------|
+| **Moderator** | Facilitate discussion, present topics, determine convergence |
+| **Historian** | Record statements, synthesize, generate summaries |
+| **Contrarian** | Question assumptions, present counterarguments |
+| **Cross-Domain** | Provide analogies from other fields |
 
-## 動的専門家
+## Dynamic Experts
 
-テーマに応じて 3-4 名の専門家を自動生成:
+3-4 experts are automatically generated based on the topic:
 
 ```json
 {
   "id": "database-expert",
-  "name": "データベース専門家",
-  "expertise": ["RDB", "NoSQL", "分散DB"],
+  "name": "Database Expert",
+  "expertise": ["RDB", "NoSQL", "Distributed DB"],
   "thinkingStyle": "pragmatic",
-  "bias": "実用性とパフォーマンスを重視"
+  "bias": "Prioritizes practicality and performance"
 }
 ```
 
-## 証跡
+## Evidence/Traces
 
-議論は `~/.claude/discussions/{id}/` に保存されます:
+Discussions are saved to `~/.claude/discussions/{id}/`:
 
 ```
 discussions/{id}/
-├── manifest.json           # メタデータ
-├── personas/               # 専門家定義
-├── rounds/                 # 各ラウンドの全メッセージ
-├── artifacts/              # 統合結果
+├── manifest.json           # Metadata
+├── personas/               # Expert definitions
+├── rounds/                 # All messages from each round
+├── artifacts/              # Synthesis results
 │   ├── synthesis.md
 │   └── open-questions.md
 └── context/
-    └── summary.md          # 再開用コンテキスト
+    └── summary.md          # Resume context
 ```
 
-## ユースケース
+## Use Cases
 
-- 分散システムにおけるCAP定理の限界を超える方法
-- 大規模言語モデルのハルシネーション問題の根本解決
-- レガシーシステム刷新の最適なアプローチ
-- 未踏の技術的課題への解決策探索
+- Approaches to exceed CAP theorem limitations in distributed systems
+- Fundamental solutions to LLM hallucination problems
+- Optimal approaches for legacy system modernization
+- Exploring solutions for uncharted technical challenges
 
-## 注意事項
+## Important Notes
 
-- 各専門家がsubagentとして起動されるため、**API呼び出しが増加**します
-- 1ラウンドあたり 5-10 回の Task/Teammate 呼び出し
-- 深い議論が必要な場合のみ使用を推奨
+- Each expert launches as a subagent, so **API calls increase**
+- 5-10 Task/Teammate calls per round
+- Recommended for use only when deep discussion is needed
 
-## ライセンス
+## License
 
 MIT
