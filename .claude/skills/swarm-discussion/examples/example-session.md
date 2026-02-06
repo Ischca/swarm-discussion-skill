@@ -2,8 +2,8 @@
 
 ## Scenario: "Can LLM Hallucination Be Fundamentally Solved?"
 
-This example demonstrates how multiple expert personas discuss the hallucination
-(false generation) problem in large language models.
+This example demonstrates the improved discussion flow with tension maps,
+position declarations, quality gates, and argument graph tracking.
 
 ---
 
@@ -15,7 +15,7 @@ This example demonstrates how multiple expert personas discuss the hallucination
 /swarm-discussion "Is it possible to fundamentally solve the LLM hallucination problem?"
 ```
 
-### Phase 1: Problem Definition and Persona Generation
+### Phase 1: Problem Definition, Persona Generation & Tension Map
 
 **Moderator's Analysis:**
 
@@ -53,6 +53,9 @@ This example demonstrates how multiple expert personas discuss the hallucination
       "expertise": ["Transformer", "Language Models", "Pre-training"],
       "thinkingStyle": "formal",
       "bias": "Tends to believe problems can be solved through architecture improvements",
+      "replyTendency": "Cites papers and formal analysis",
+      "stakes": "Research direction depends on whether hallucination is solvable; wrong bet means wasted years",
+      "blindSpots": ["Underestimates operational complexity", "May over-index on theoretical possibility vs. practical feasibility"],
       "keyQuestions": [
         "Can we really say the model 'knows' something?",
         "How much does training data quality affect this?"
@@ -64,6 +67,9 @@ This example demonstrates how multiple expert personas discuss the hallucination
       "expertise": ["Knowledge Graphs", "Ontology", "Symbolic AI"],
       "thinkingStyle": "analytical",
       "bias": "Tends to believe integration with structured knowledge is necessary",
+      "replyTendency": "Shows formal representations and logical structures",
+      "stakes": "The value of knowledge engineering depends on AI needing explicit knowledge; pure neural approaches threaten relevance",
+      "blindSpots": ["Scalability challenges of structured knowledge", "May dismiss end-to-end learning too quickly"],
       "keyQuestions": [
         "Can probabilistic generation and factuality coexist?",
         "How do we ensure consistency with external knowledge sources?"
@@ -75,21 +81,25 @@ This example demonstrates how multiple expert personas discuss the hallucination
       "expertise": ["RAG", "Fine-tuning", "Production Operations"],
       "thinkingStyle": "pragmatic",
       "bias": "Focuses on practical mitigation rather than perfection",
+      "replyTendency": "Shows concrete implementation examples and production metrics",
+      "stakes": "Runs production LLM systems; hallucination incidents cause real user harm and business impact",
+      "blindSpots": ["May settle for 'good enough' when better is possible", "Tends to underestimate theoretical insights"],
       "keyQuestions": [
         "What level of accuracy is acceptable in practice?",
         "What is the cost-accuracy tradeoff?"
       ]
+    }
+  ],
+  "tensionMap": [
+    {
+      "between": ["nlp-researcher", "knowledge-engineer"],
+      "axis": "End-to-end learning vs. Structured knowledge integration",
+      "description": "NLP Researcher believes architecture improvements can solve hallucination within the neural paradigm; Knowledge Engineer believes explicit knowledge representation is necessary"
     },
     {
-      "id": "cognitive-scientist",
-      "name": "Cognitive Scientist",
-      "expertise": ["Human Memory", "Language Understanding", "Reasoning"],
-      "thinkingStyle": "creative",
-      "bias": "Seeks insights from comparisons with human cognition",
-      "keyQuestions": [
-        "Don't humans hallucinate too?",
-        "Should we reconsider the definition of 'correctness' itself?"
-      ]
+      "between": ["nlp-researcher", "ml-practitioner"],
+      "axis": "Theoretical solvability vs. Practical sufficiency",
+      "description": "NLP Researcher asks 'can we solve it in principle?'; ML Practitioner asks 'can we make it good enough for production?'"
     }
   ],
   "problemDefinition": {
@@ -105,7 +115,7 @@ This example demonstrates how multiple expert personas discuss the hallucination
         "Subjective/value-based content"
       ]
     },
-    "successCriteria": "Determine whether hallucination can be completely eliminated, or if not, clarify what the fundamental barriers are"
+    "successCriteria": "Determine whether hallucination can be completely eliminated, or if not, clarify what the fundamental barriers are and what 'good enough' looks like"
   },
   "initialTopics": [
     {
@@ -127,171 +137,322 @@ This example demonstrates how multiple expert personas discuss the hallucination
 }
 ```
 
----
+### User Confirmation
 
-## Session 1, Round 1: Initial Views
+```
+Start discussion with the following experts?
 
-### NLP Researcher
+**Dynamic Experts:**
+- NLP Researcher (formal) — Stakes: Research direction depends on solvability
+- Knowledge Engineer (analytical) — Stakes: Relevance of knowledge engineering
+- ML Practitioner (pragmatic) — Stakes: Production user harm from hallucination
 
-> Hallucination occurs when models inappropriately generalize patterns learned from training data. This is fundamentally because probabilistic language models optimize for "plausibility," which is a different objective function from "truthfulness."
->
-> For fundamental resolution, we need to change the objective function itself. A transition from simple next-token prediction to an objective function that explicitly incorporates factuality could be considered.
+**Designed Tensions:**
+- nlp-researcher vs knowledge-engineer: End-to-end learning vs. Structured knowledge
+- nlp-researcher vs ml-practitioner: Theoretical solvability vs. Practical sufficiency
 
-### Knowledge Engineer
+**Mode:** Standard
 
-> I believe that current LLM architectures don't "have knowledge" but merely "memorize patterns." True resolution requires integration with explicit knowledge representation.
->
-> We need knowledge graph integration, transparency in reasoning processes, and source tracking. However, this may be incompatible with current end-to-end approaches.
-
-### ML Practitioner
-
-> From a practical standpoint, reducing hallucination to "zero" is not realistic. What matters is:
-> 1. Reducing the probability of hallucination occurrence
-> 2. Having mechanisms to detect hallucination
-> 3. Operational design that minimizes impact
->
-> RAG is effective but not a silver bullet. Search results themselves can be wrong, or the model may ignore search results.
-
-### Cognitive Scientist
-
-> Let me question an interesting premise. Humans also "hallucinate." Memory alteration, confirmation bias, post-hoc rationalization. We don't call that "lying."
->
-> The problem might be that LLMs make mistakes "confidently." In other words, it might not be about the content, but about expressing uncertainty.
-
-### Contrarian
-
-> There's a common assumption in everyone's discussion: that "hallucination is a problem."
->
-> However, in creative tasks, generation unconstrained by facts could be called a "feature."
->
-> Also, we should question the phrase "fundamental resolution" itself. Even in physics, uncertainty cannot be eliminated. LLM hallucination might be an essential property of probabilistic systems.
-
-### Cross-Domain Thinker
-
-> In law, there's a concept called "burden of proof." The party making a claim bears the obligation to present evidence.
->
-> Applied to LLMs, we could consider an approach that "requires showing sources for generated content." If sources cannot be shown, that should be explicitly stated.
->
-> This is also similar to the immune system. The body has mechanisms to distinguish "self" from "non-self." LLMs might need a mechanism to distinguish "what they certainly know" from "speculation."
+→ User selects: "Start (Recommended)"
+```
 
 ---
 
-### Moderator's Summary
+## Session 1, Round 1: Initial Positions
 
-**Points of Agreement:**
-- Hallucination is related to essential properties of probabilistic language models
-- The definition of "fundamental resolution" itself is debatable
-- Practically, mitigation and detection are more realistic than complete elimination
+### Step 1: Position Declarations (Parallel, Before Seeing Others)
 
-**Points of Disagreement:**
-- Whether architecture changes can solve it vs. whether there are fundamental limitations
-- Whether hallucination is a "problem" or a "characteristic"
+**NLP Researcher (r1-msg-001):**
+```json
+{
+  "position": "Hallucination can be substantially reduced through architecture improvements, but complete elimination requires a fundamentally different approach to knowledge representation within models",
+  "confidence": 0.5,
+  "conditions": "Assuming continued scaling and architecture innovation",
+  "wouldChangeIf": "Someone demonstrates a mathematical proof that probabilistic models have an irreducible hallucination rate",
+  "keyRisk": "Pursuing architecture-only solutions may hit diminishing returns"
+}
+```
 
-**New Questions Raised:**
-- What is the appropriate way to express uncertainty?
-- Is the "source obligation" approach implementable?
-- What can we learn from comparison with human hallucination?
+**Knowledge Engineer (r1-msg-002):**
+```json
+{
+  "position": "Hallucination cannot be solved within the pure neural paradigm; integration with structured knowledge bases is necessary for factuality",
+  "confidence": 0.7,
+  "conditions": "For factual/verifiable claims; creative generation is a different problem",
+  "wouldChangeIf": "A pure neural model achieves >99.9% factual accuracy on diverse benchmarks without any external knowledge",
+  "keyRisk": "Knowledge graph maintenance at scale may be impractical, creating a different kind of failure"
+}
+```
+
+**ML Practitioner (r1-msg-003):**
+```json
+{
+  "position": "Complete elimination is not realistic or necessary; the focus should be on detection, mitigation, and communicating uncertainty to users",
+  "confidence": 0.8,
+  "conditions": "For production systems serving real users today",
+  "wouldChangeIf": "Someone shows a practical system that achieves zero hallucination without significant latency or cost increase",
+  "keyRisk": "Settling for 'good enough' may prevent investment in fundamental solutions"
+}
+```
+
+### Step 2: Moderator Opening (r1-msg-004)
+
+> I've reviewed all position declarations. The fault lines are clear:
+>
+> **Core disagreement #1**: NLP Researcher and Knowledge Engineer disagree on
+> whether the neural paradigm alone can solve hallucination. NLP Researcher is at
+> 0.5 confidence on architecture improvements; Knowledge Engineer is at 0.7 that
+> structured knowledge is necessary.
+>
+> **Core disagreement #2**: ML Practitioner challenges the entire framing —
+> "solving" may not be the right goal. At 0.8 confidence, they believe mitigation
+> is both sufficient and more realistic.
+>
+> **Questions for this round:**
+> 1. To NLP Researcher: What specific architecture changes would address hallucination?
+>    Can you be concrete about what "substantially reduced" means quantitatively?
+> 2. To Knowledge Engineer: If structured knowledge is necessary, how do you handle
+>    the fact that no knowledge base covers all facts? Doesn't that just move the
+>    hallucination problem?
+> 3. To ML Practitioner: At what hallucination rate does "good enough" become
+>    unacceptable? Is there a domain where your pragmatic approach fails?
+>
+> **Disagreement budget for this round: 4/10**
+
+### Step 3: Argumentation Phase
+
+**NLP Researcher (r1-msg-005):**
+```json
+{
+  "position": "Architecture-level solutions can reduce hallucination by 10-100x through explicit uncertainty modeling",
+  "reasoning": "Current models optimize for plausibility (next-token prediction), not truthfulness. Regarding r1-msg-002, I understand the Knowledge Engineer's position that neural models 'merely memorize patterns' — stated most strongly, this means models lack the ability to distinguish what they know from what they're guessing, and structured knowledge provides that grounding. However, I believe the dichotomy is false. Models can learn to represent uncertainty within the neural paradigm through calibrated confidence outputs and chain-of-thought verification.",
+  "proposals": [
+    "Dual-objective training: plausibility + factuality",
+    "Built-in calibration layers that output confidence alongside content",
+    "Self-verification loops where the model checks its own claims"
+  ],
+  "references": [
+    { "targetId": "r1-msg-002", "relation": "counters", "comment": "Neural vs structured is not binary" },
+    { "targetId": "r1-msg-003", "relation": "extends", "comment": "Uncertainty communication aligns with mitigation approach" }
+  ],
+  "counterpoints": [
+    "Regarding r1-msg-003: Agreeing that detection is valuable, but the risk of ONLY doing mitigation is that you accept a failure rate that could be lowered"
+  ],
+  "questions": ["How would we measure 'knows' vs 'guesses' in a neural model?"]
+}
+```
+
+**Knowledge Engineer (r1-msg-006):**
+```json
+{
+  "position": "Probabilistic models fundamentally cannot distinguish known facts from plausible-sounding fabrications without external grounding",
+  "reasoning": "Regarding r1-msg-001, I appreciate NLP Researcher's moderate confidence — it suggests they see the limits too. Let me steel-man their position: if we could train a model with perfect calibration, it would know when it's uncertain and could refuse to answer. This would indeed solve the 'confident hallucination' problem. My counter: calibration requires knowing what the model doesn't know, which is itself a hard metacognition problem. Regarding r1-msg-003, the ML Practitioner's point about knowledge base coverage is valid — no KB covers everything. But partial coverage is better than zero coverage.",
+  "proposals": [
+    "Hybrid neuro-symbolic architecture: neural generation + symbolic verification",
+    "Grounded generation: every factual claim must have a verifiable source",
+    "Graduated trust: model outputs tagged with verification status"
+  ],
+  "references": [
+    { "targetId": "r1-msg-001", "relation": "counters", "comment": "Calibration itself requires metacognition" },
+    { "targetId": "r1-msg-003", "relation": "extends", "comment": "KB coverage concern is valid but partial > zero" }
+  ],
+  "counterpoints": [
+    "Regarding r1-msg-005: Self-verification loops still use the same model that hallucinated — who verifies the verifier?"
+  ],
+  "questions": ["Can a model verify its own outputs without an independent knowledge source?"]
+}
+```
+
+**ML Practitioner (r1-msg-007):**
+```json
+{
+  "position": "In production, hallucination is a risk management problem, not a correctness problem",
+  "reasoning": "Regarding r1-msg-002, I understand the Knowledge Engineer believes structured knowledge is necessary. Strongest form: without external grounding, you're just trusting a statistical model's gut feeling. I agree with the direction. But in practice: RAG reduces hallucination by ~40-60% in our benchmarks, not to zero. The remaining hallucinations come from the model ignoring retrieved context or the context itself being wrong. Regarding r1-msg-001, the NLP Researcher's calibration proposal is the most promising because it enables downstream systems to make informed decisions.",
+  "proposals": [
+    "Multi-layer defense: RAG + confidence scoring + human-in-the-loop for low-confidence outputs",
+    "Domain-specific hallucination benchmarks (medical, legal, financial)",
+    "Fail-safe modes: explicit 'I don't know' when confidence < threshold"
+  ],
+  "references": [
+    { "targetId": "r1-msg-002", "relation": "extends", "comment": "External grounding via RAG is practical KB integration" },
+    { "targetId": "r1-msg-001", "relation": "supports", "comment": "Calibration enables risk management" }
+  ],
+  "counterpoints": [
+    "Regarding r1-msg-006: 'Every factual claim must have a verifiable source' sounds ideal but would make the system useless for inference, reasoning, or novel synthesis"
+  ],
+  "questions": ["What is the acceptable hallucination rate for medical vs. casual conversations?"]
+}
+```
+
+### Step 4: Contrarian Stress Test (r1-msg-008)
+
+> Looking at the argument graph, I see a dangerous emerging consensus: all three
+> experts agree that **uncertainty communication / calibration** is part of the solution.
+>
+> Let me challenge this consensus directly.
+>
+> Regarding r1-msg-005, r1-msg-006, and r1-msg-007:
+>
+> **The calibration assumption rests on a shaky foundation.** You all assume that
+> models can learn to distinguish "what they know" from "what they don't know."
+> But research on neural network calibration shows:
+>
+> 1. **Calibration degrades out-of-distribution.** Models are well-calibrated on
+>    data similar to training, but hallucination is most dangerous precisely when
+>    the model encounters something it HASN'T seen. This is where calibration
+>    fails — the model doesn't know it doesn't know.
+>
+> 2. **Scaling doesn't help.** Larger models are often LESS calibrated than
+>    smaller ones, because they're better at generating plausible-sounding text
+>    even when wrong.
+>
+> 3. **Concrete failure scenario:** A medical LLM with confidence calibration
+>    encounters a rare drug interaction not in its training data. It generates
+>    incorrect advice with high confidence because the incorrect advice is
+>    linguistically indistinguishable from correct advice for similar drugs.
+>    The calibration system, trained on common cases, doesn't flag it.
+>
+> **The uncomfortable question:** If calibration fails exactly when it matters
+> most (novel, unseen cases), is the entire calibration approach giving us a
+> false sense of security?
+>
+> Also, regarding r1-msg-007 specifically: "Hallucination is a risk management
+> problem" sounds pragmatic, but it's also a way to avoid the hard question.
+> We don't accept "risk management" for aircraft autopilots — we demand correctness.
+> Why should medical AI be different?
+
+### Step 5: Response Phase (with Position Shift Tracking)
+
+**NLP Researcher (r1-msg-009):**
+```json
+{
+  "response": "Regarding r1-msg-008, the Contrarian raises a critical point about out-of-distribution calibration. I have to concede: calibration on known unknowns is achievable, but calibration on unknown unknowns (the 'didn't know it didn't know' case) is fundamentally harder. The medical example is compelling — this IS where the real danger lies.",
+  "positionShift": "minor",
+  "currentPosition": "Architecture improvements can help for in-distribution cases, but out-of-distribution hallucination may require external verification — the Knowledge Engineer may be more right than I initially thought",
+  "previousPosition": "Architecture-level solutions can reduce hallucination by 10-100x through explicit uncertainty modeling",
+  "shiftReason": "The out-of-distribution calibration failure argument (r1-msg-008) shows that model-internal calibration has a fundamental blind spot"
+}
+```
+
+**Knowledge Engineer (r1-msg-010):**
+```json
+{
+  "response": "Regarding r1-msg-008, the Contrarian's argument actually supports my position — models need external knowledge sources precisely because internal calibration fails at the boundaries. However, I concede the Contrarian's implicit point: if the knowledge base also doesn't cover the rare drug interaction, structured knowledge doesn't help either. The real answer may be: some things genuinely cannot be answered, and the system must learn to say 'this is outside my verified knowledge.'",
+  "positionShift": "none",
+  "currentPosition": "Structured knowledge integration is necessary, but even it has limits — the system must also learn to refuse when outside verified coverage",
+  "previousPosition": "Integration with structured knowledge bases is necessary for factuality",
+  "shiftReason": "N/A"
+}
+```
+
+**ML Practitioner (r1-msg-011):**
+```json
+{
+  "response": "Regarding r1-msg-008, the aircraft autopilot comparison is fair but misleading. Aircraft autopilots operate in well-defined physics; language operates in ambiguous semantics. But point taken — for high-stakes domains (medical, legal), 'risk management' alone is insufficient. I'm adjusting my position: the answer depends on domain. Casual chat can tolerate hallucination with mitigation; medical AI needs a fundamentally different approach.",
+  "positionShift": "minor",
+  "currentPosition": "Domain-dependent approach: mitigation sufficient for low-stakes; external verification + refusal required for high-stakes domains",
+  "previousPosition": "Complete elimination is not realistic or necessary; the focus should be on detection, mitigation, and communicating uncertainty",
+  "shiftReason": "The aircraft autopilot analogy (r1-msg-008) exposed that 'risk management' is only acceptable when stakes are bounded"
+}
+```
+
+### Step 6: Cross-Domain Perspective (r1-msg-012)
+
+> Looking at the underlying pattern in this discussion, I see a problem that
+> appears across many fields: **How do systems handle the boundary between what
+> they know and what they don't know?**
+>
+> **Analogy from Medicine: Evidence-Based Medicine Hierarchy**
+>
+> Regarding r1-msg-008 and the calibration debate: Medicine has faced exactly
+> this problem. Not all medical knowledge is equal, so they created an
+> **evidence hierarchy**:
+> - Level 1: Systematic reviews, meta-analyses (highest confidence)
+> - Level 2: Randomized controlled trials
+> - Level 3: Observational studies
+> - Level 4: Case reports
+> - Level 5: Expert opinion (lowest confidence)
+>
+> Mapping to LLM outputs:
+> - Level 1: Claims verified against multiple authoritative sources
+> - Level 2: Claims supported by a single verified source
+> - Level 3: Claims consistent with training patterns
+> - Level 4: Inferred from related information
+> - Level 5: Pure generation (highest hallucination risk)
+>
+> The key insight from medicine: **they didn't eliminate uncertainty — they made
+> it visible and actionable.** A doctor citing Level 5 evidence knows to be
+> cautious and seek more data.
+>
+> **Where the analogy breaks down:** Doctors can consciously apply this hierarchy.
+> Current LLMs cannot introspect on the "evidence level" of their outputs. This
+> connects to the NLP Researcher's concession (r1-msg-009) that internal
+> calibration has blind spots.
+>
+> **Proposed framework:** Instead of trying to eliminate hallucination, build an
+> "evidence hierarchy" into the output layer. This addresses the ML Practitioner's
+> domain-dependent approach (r1-msg-011) — high-stakes domains require Level 1-2
+> evidence; casual conversation can tolerate Level 4-5.
+
+### Step 7: Quality Gate (Moderator)
+
+```json
+{
+  "qualityScore": {
+    "genuineDisagreement": 4,
+    "evidenceQuality": 4,
+    "steelManning": 5,
+    "novelInsights": 4,
+    "positionEvolution": 4,
+    "overall": 4
+  },
+  "summary": "Strong first round: calibration consensus was stress-tested and partially broken; two position shifts occurred; evidence hierarchy emerged as a novel framework",
+  "agreements": [
+    {
+      "point": "Internal calibration alone is insufficient for out-of-distribution cases",
+      "supporters": ["nlp-researcher", "knowledge-engineer", "ml-practitioner"],
+      "strength": "strong"
+    },
+    {
+      "point": "The problem severity is domain-dependent",
+      "supporters": ["ml-practitioner", "contrarian"],
+      "strength": "moderate"
+    }
+  ],
+  "activeDisagreements": [
+    {
+      "point": "Whether external knowledge integration is necessary or just helpful",
+      "positions": [
+        { "stance": "Necessary for factuality", "advocates": ["knowledge-engineer"] },
+        { "stance": "Helpful but not sufficient (KB has gaps too)", "advocates": ["nlp-researcher", "ml-practitioner"] }
+      ]
+    }
+  ],
+  "insights": [
+    { "insight": "Evidence hierarchy framework for LLM outputs (from medical analogy)", "novelty": "high", "source": "r1-msg-012" },
+    { "insight": "Calibration fails precisely when it matters most (OOD cases)", "novelty": "high", "source": "r1-msg-008" },
+    { "insight": "Position split: NLP Researcher shifted toward Knowledge Engineer's view", "novelty": "medium", "source": "r1-msg-009" }
+  ],
+  "openQuestions": [
+    "Can the evidence hierarchy be implemented practically at inference time?",
+    "What is the coverage rate of existing knowledge bases for different domains?"
+  ],
+  "positionShifts": [
+    { "expert": "nlp-researcher", "direction": "Toward external verification", "trigger": "r1-msg-008" },
+    { "expert": "ml-practitioner", "direction": "Toward domain-dependent approach", "trigger": "r1-msg-008" }
+  ],
+  "recommendation": "deep-dive",
+  "recommendationReason": "The evidence hierarchy framework (r1-msg-012) is promising but untested — deep dive into practical implementation would resolve whether it's actionable"
+}
+```
+
+→ **User selects: "Deep dive"**
 
 ---
 
-## Session 1, Round 2: Deep Dive "Do Theoretical Limitations Exist?"
+## Session 1, Round 2: Deep Dive "Is an Evidence Hierarchy Implementable?"
 
-### Moderator
-
-> As the next topic, let's deep dive into "Do Theoretical Limitations Exist?"
-> Can hallucination be eliminated in principle from probabilistic language models,
-> or do mathematical/computational limitations exist?
-
-### NLP Researcher
-
-> Considering the mathematical structure of probabilistic language models, the following limitations are conceivable:
->
-> 1. **Entropy Problem**: Language is inherently ambiguous, and multiple continuations can naturally be generated from the same context. There is no unique correct answer.
->
-> 2. **Training Data Limitations**: No training data exists that covers all facts in the world. For unknown facts, "guessing" necessarily occurs.
->
-> 3. **Parametric vs Non-parametric**: Current LLMs are parametric models where knowledge is compressed into weights. Information loss occurs during this compression process.
->
-> However, these are limitations of "current architecture" and differ from "fundamentally impossible."
-
-### Knowledge Engineer
-
-> I'll make a stronger claim. Consider Gödel's incompleteness theorem. Sufficiently complex formal systems cannot handle self-referential truths.
->
-> Similarly, language models may find it fundamentally difficult to "accurately grasp the limits of their own knowledge."
->
-> Also, there's the frame problem. Determining what knowledge is relevant may require infinite background knowledge.
-
-### Contrarian
-
-> Wait a moment. Bringing up Gödel's incompleteness theorem here is a leap.
->
-> The incompleteness theorem states "no system can prove all true propositions," but
-> what we're asking for is not "all generations are correct" but "not generating things that are wrong."
->
-> These are different problems.
->
-> Rather, what we should ask is: **Is it fundamentally possible to take a conservative strategy (not saying what we don't know)?**
-
-### Cognitive Scientist
-
-> The problem is that the boundary between "what we know" and "what we don't know" is itself ambiguous.
->
-> Even in human cognition, **metacognition (knowing about one's own knowledge)** is a very difficult task.
-> Humans are often overconfident and cannot accurately judge "I don't know."
->
-> Asking LLMs for metacognition is asking for something difficult even for humans.
->
-> However, this is perhaps "difficult" rather than "impossible."
-
-### Cross-Domain Thinker
-
-> In medicine, there's a tradeoff between "false negatives" and "false positives."
->
-> - Reduce false positives (say less) → Usefulness decreases
-> - Reduce false negatives (say more) → Hallucination increases
->
-> Perfect diagnosis is fundamentally impossible, but by using **Bayesian inference** to update posterior probabilities and adjusting decision thresholds, practical accuracy is achieved.
->
-> A similar approach might be possible for LLMs.
-> **Output confidence and make thresholds adjustable.**
-
-### ML Practitioner
-
-> Let me add from an implementation perspective.
->
-> Current LLMs can output confidence, but it is often **not calibrated.**
-> That is, what is said with 90% confidence is not actually 90% correct.
->
-> **Calibration** is a technically improvable area.
-> I consider this an "engineering challenge" rather than a "fundamental limitation."
->
-> However, for out-of-domain facts not in the training data,
-> there's a possibility that even confidence cannot be correctly estimated.
-
----
-
-### Moderator's Summary
-
-**Discoveries on This Topic:**
-
-1. **Candidates for Fundamental Limitations**
-   - Difficulty of metacognition (knowing the limits of one's knowledge)
-   - Limitations in generalizing outside training data
-   - Information loss through compression (parametrization)
-
-2. **Technically Improvable Areas**
-   - Confidence calibration
-   - Implementation of conservative strategies (don't say when uncertain)
-   - Verification against external knowledge sources
-
-3. **Unresolved Questions**
-   - Is a system that can accurately judge "I don't know" achievable?
-   - Contrarian's point: Is "not saying wrong things" more achievable than "everything is correct"?
-
-**Proposed Next Steps:**
-- Deep dive into the feasibility of "conservative strategies"
-- Or discuss concrete methods for confidence calibration
+*(Discussion continues with position declarations for the new round, with experts starting from their post-Round-1 positions...)*
 
 ---
 
@@ -307,52 +468,63 @@ This example demonstrates how multiple expert personas discuss the hallucination
 - Rounds: 2
 - Phase: Deep Dive
 - Status: Active
+- Mode: Standard
+- Quality Trajectory: Improving (Round 1: 4/5, Round 2: 4/5)
 
-## Key Progress So Far
+## Argument Graph Summary
 
-### Round 1: Initial Views
-- Each expert raised the problem from different angles
-- The fundamental question "Is hallucination a problem or a characteristic?" emerged
-- Comparison with human cognition was presented as a valuable perspective
+### Key Chains
+1. r1-msg-002 (KE: need structured knowledge) ← countered by r1-msg-005 (NLP: neural can learn uncertainty)
+   ← stress-tested by r1-msg-008 (Contrarian: OOD calibration fails)
+   → r1-msg-009 (NLP shifts toward KE's position)
 
-### Round 2: Theoretical Limitations
-- Difficulty of metacognition was pointed out as a candidate for fundamental limitation
-- However, discussion that this is "difficult" rather than "impossible"
-- Technically improvable areas (calibration, etc.) were identified
-- Important reframe from Contrarian: Possibility of "conservative strategy"
+2. r1-msg-003 (ML: risk management approach) ← challenged by r1-msg-008 (Contrarian: aircraft analogy)
+   → r1-msg-011 (ML shifts to domain-dependent approach)
+
+3. r1-msg-012 (Cross-Domain: evidence hierarchy) — novel framework, not yet challenged
+
+## Position Evolution
+
+| Participant | Initial Position | Current Position | Key Shift Trigger |
+|-------------|-----------------|------------------|-------------------|
+| NLP Researcher | Architecture can reduce 10-100x | Architecture helps in-distribution; external verification needed for OOD | r1-msg-008 (OOD calibration failure) |
+| Knowledge Engineer | Structured knowledge necessary | Structured knowledge necessary + must learn to refuse | Self-adjustment |
+| ML Practitioner | Mitigation sufficient for all cases | Domain-dependent: mitigation for low-stakes, verification for high-stakes | r1-msg-008 (aircraft analogy) |
 
 ## Discovered Insights
 
-1. Hallucination is an essential property of probabilistic models, but
-   whether that means "cannot be eliminated" is undetermined
+1. **Calibration fails at the boundary** — Internal calibration degrades
+   out-of-distribution, which is exactly where hallucination is most dangerous
+   - Confidence: High (supported by Contrarian's analysis, conceded by NLP Researcher)
+   - Source: r1-msg-008, r1-msg-009
 
-2. Confidence calibration can be addressed as a technical challenge
+2. **Evidence hierarchy as practical framework** — Layered confidence
+   from "verified against sources" to "pure generation" enables domain-appropriate
+   risk tolerance
+   - Confidence: Medium (promising but not yet stress-tested)
+   - Source: r1-msg-012
 
-3. The "conservative strategy" approach (don't say when uncertain)
-   has a tradeoff with usefulness
+3. **Domain-dependent solution profile** — Different stakes require
+   different approaches; one-size-fits-all is inappropriate
+   - Confidence: High (broad agreement after Round 1)
+   - Source: r1-msg-011
 
-## Unresolved Questions
+## Minority Report
 
-1. Is a conservative strategy implementable? Can usefulness be maintained?
-2. Is it possible to incorporate metacognition into a system?
-3. Does calibration work even out-of-domain?
+- Knowledge Engineer's position that pure neural approaches are fundamentally
+  insufficient was initially a minority view but gained support after the
+  calibration failure argument. Not yet fully resolved.
 
-## Current Positions of Participants
+## Active Tensions
 
-| Participant | Position |
-|-------------|----------|
-| NLP Researcher | Improvement possible through changing objective function |
-| Knowledge Engineer | Integration with explicit knowledge representation needed |
-| ML Practitioner | Combination of mitigation and detection is realistic |
-| Cognitive Scientist | Should be reframed as a metacognition problem |
-| Contrarian | Should explore possibility of conservative strategy |
-| Cross-Domain | Calibration and threshold adjustment |
+- nlp-researcher vs knowledge-engineer tension partially resolved (NLP shifted)
+- nlp-researcher vs ml-practitioner tension evolved into shared concern about OOD
 
 ## Issues for Next Session
 
-1. Discuss concrete implementation methods for "conservative strategy"
-2. Think quantitatively about usefulness vs. safety tradeoff
-3. Review existing research (Constitutional AI, RLHF, RAG, etc.)
+1. Stress-test the evidence hierarchy framework — is it practical?
+2. Quantify: what domain-specific hallucination rates are acceptable?
+3. Explore: can a system learn "I don't know" reliably?
 ```
 
 ---
@@ -369,85 +541,149 @@ This example demonstrates how multiple expert personas discuss the hallucination
 
 > Resuming the discussion.
 >
-> I've reviewed the previous summary. Key progress:
-> - Discussed fundamental limitations of hallucination
-> - Identified technically improvable areas
-> - New approach of "conservative strategy" was proposed
+> Key progress from last session:
+> - The calibration consensus was broken by the OOD argument
+> - Two experts shifted positions
+> - An evidence hierarchy framework was proposed but not stress-tested
+> - The most productive tension was nlp-researcher vs knowledge-engineer
 >
-> This time, we'll deep dive into Contrarian's proposal:
+> **This session's opening topic:**
+> The evidence hierarchy framework (r1-msg-012) was the highest-novelty insight
+> but hasn't been challenged yet. Let's stress-test it.
 >
-> **Topic: Is "conservative strategy" achievable? Can usefulness be maintained?**
->
-> Let's discuss the technical feasibility of the "don't say what you don't know" approach
-> and the tradeoff with usefulness.
+> **Topic: Is the evidence hierarchy implementable at inference time?**
+> Can we practically assign confidence levels to LLM outputs in real-time,
+> and does this actually reduce harm?
 
-(Discussion continues...)
+*(Discussion continues with new position declarations...)*
 
 ---
 
 ## Final Artifacts (Example)
 
-### insights.md
+### synthesis.md
 
 ```markdown
-# Discovered Insights
+# Discussion Synthesis: LLM Hallucination Problem
 
-## Insight #1: Centrality of Metacognition
-The core of the hallucination problem is "knowing the limits of one's knowledge" (metacognition).
-This is a difficult task even for humans, and not easy for AI systems either.
+## Executive Summary
+
+After 4 rounds of structured discussion with designed tensions and stress-testing,
+the panel reached a nuanced conclusion: complete elimination of hallucination is
+not achievable with current paradigms, but the problem can be reframed from
+"eliminate errors" to "make uncertainty visible and actionable." The most promising
+approach is a domain-aware evidence hierarchy combined with external verification
+for high-stakes contexts.
+
+## Key Insights
+
+### Insight #1: Calibration Fails Where It Matters Most
+Internal model calibration degrades out-of-distribution — exactly where
+hallucination is most dangerous. This fundamentally limits model-only solutions.
 
 - Confidence: High
-- Discovery: Round 2
-- Contributors: Cognitive Scientist, Knowledge Engineer
+- Confidence Reason: NLP Researcher conceded after concrete failure scenario; corroborated by literature
+- Supporting Evidence: r1-msg-008 (Contrarian analysis), r1-msg-009 (NLP concession)
+- Dissenting Views: None remaining
 
-## Insight #2: Possibility of Two-Layer Approach
-A two-layer approach separating "generation" and "verification" is promising.
-- Layer 1: Generate freely (current LLMs)
-- Layer 2: Verify against external knowledge sources, evaluate confidence
-
-This can be implemented as an extension of RAG.
+### Insight #2: Evidence Hierarchy as Practical Framework
+A multi-level evidence hierarchy (verified → sourced → inferred → generated)
+enables domain-appropriate risk tolerance rather than one-size-fits-all accuracy.
 
 - Confidence: Medium
-- Discovery: Round 4
-- Contributors: ML Practitioner, Knowledge Engineer
+- Confidence Reason: Theoretically sound but implementation challenges remain (latency, coverage measurement); not yet validated empirically
+- Supporting Evidence: r1-msg-012 (Cross-Domain), r2-msg-005 (ML Practitioner implementation proposal)
+- Dissenting Views: r2-msg-008 (Knowledge Engineer: "Labeling confidence is not the same as ensuring correctness")
 
-## Insight #3: Complete Elimination Is Impossible But Meaningful Improvement Is Possible
-"Zero hallucination" is fundamentally difficult, but:
-- Improved detectability
-- Impact mitigation
-- Communicating uncertainty to users
-These can significantly reduce practical problems.
+### Insight #3: Domain-Dependent Solution Profiles
+High-stakes domains (medical, legal) require external verification + refusal
+capabilities; low-stakes domains (casual chat, brainstorming) can tolerate
+hallucination with uncertainty communication.
 
 - Confidence: High
-- Discovery: Round 3
-- Contributors: Consensus of all participants
+- Confidence Reason: All experts converged independently; aligned with real-world deployment patterns
+- Supporting Evidence: r1-msg-011, r2-msg-003
+- Dissenting Views: None remaining
+
+## Minority Report
+
+| Position | Advocate | Why Not Adopted | Still Valid? |
+|----------|----------|-----------------|--------------|
+| "Complete elimination is necessary, not just mitigation" | Contrarian (implied) | Majority deemed it impractical given current paradigm | Yes — for safety-critical applications |
+| "Knowledge graphs are the primary solution" | Knowledge Engineer (initial) | Shifted to "necessary but not sufficient" after KB coverage gaps discussed | Partially — KGs help but don't solve alone |
+
+## Position Evolution
+
+| Expert | Start | End | Key Turning Points |
+|--------|-------|-----|--------------------|
+| NLP Researcher | Architecture alone can solve | External verification needed for OOD | r1-msg-008 (OOD calibration) |
+| Knowledge Engineer | Structured knowledge is necessary | Structured knowledge + refusal capability | Self-reflection on KB coverage limits |
+| ML Practitioner | Mitigation is sufficient everywhere | Domain-dependent approach | r1-msg-008 (aircraft analogy) |
+
+## Unresolved Debates
+
+### Evidence Hierarchy Implementation
+- **Pro**: ML Practitioner, NLP Researcher — "Practical with current RAG infrastructure"
+- **Con**: Knowledge Engineer — "Confidence labels without guarantees may increase false trust"
+- **Why Unresolved**: Lacks empirical validation; both sides have theoretical support
+
+## Open Questions
+
+1. **Can a model reliably learn "I don't know"?**
+   - Why Open: Metacognition in neural networks is an active research area with no clear answer
+   - Suggested: Benchmark study on refusal calibration across domains
+
+2. **What is the evidence hierarchy's latency cost?**
+   - Why Open: Multi-step verification adds inference time; unclear if acceptable for real-time applications
+   - Suggested: Prototype and benchmark against current RAG systems
+
+## Recommendations
+
+1. **Implement evidence hierarchy in production RAG systems** (Medium confidence)
+   - Risk: May not improve outcomes if labeling accuracy is poor
+   - Prerequisite: Benchmark study on evidence level classification accuracy
+
+2. **Develop domain-specific hallucination tolerance standards** (High confidence)
+   - Risk: Standards may calcify and prevent innovation
+   - Prerequisite: Stakeholder alignment on acceptable failure rates per domain
+
+## Meta-Observations
+
+The discussion was most productive when the Contrarian broke the calibration
+consensus in Round 1 — this forced two position shifts and opened up the
+evidence hierarchy idea. The designed tension between NLP Researcher and
+Knowledge Engineer evolved into a productive synthesis rather than an impasse.
+Steel-manning was consistently high quality, which enabled genuine position
+shifts rather than defensive reactions.
 ```
 
-### open-questions.md
+### argument-graph.json (excerpt)
 
-```markdown
-# Unresolved Questions
-
-## Question #1: Out-of-Domain Metacognition
-Can models recognize "I don't know" for domains not in the training data?
-Current methods (calibration, etc.) have only been validated in-domain.
-
-- Raised: Round 5
-- Next Step: Survey out-of-domain evaluation benchmarks
-
-## Question #2: Optimal Tradeoff with Usefulness
-Being too conservative reduces usefulness.
-What level of "risk tolerance" is appropriate depends on the application.
-How do we design this?
-
-- Raised: Round 6
-- Next Step: Simulation with concrete use cases
+```json
+[
+  { "from": "r1-msg-005", "to": "r1-msg-002", "relation": "counters" },
+  { "from": "r1-msg-005", "to": "r1-msg-003", "relation": "extends" },
+  { "from": "r1-msg-006", "to": "r1-msg-001", "relation": "counters" },
+  { "from": "r1-msg-006", "to": "r1-msg-003", "relation": "extends" },
+  { "from": "r1-msg-007", "to": "r1-msg-002", "relation": "extends" },
+  { "from": "r1-msg-007", "to": "r1-msg-001", "relation": "supports" },
+  { "from": "r1-msg-008", "to": "r1-msg-005", "relation": "counters" },
+  { "from": "r1-msg-008", "to": "r1-msg-006", "relation": "supports" },
+  { "from": "r1-msg-008", "to": "r1-msg-007", "relation": "counters" },
+  { "from": "r1-msg-009", "to": "r1-msg-008", "relation": "responds_to" },
+  { "from": "r1-msg-011", "to": "r1-msg-008", "relation": "responds_to" },
+  { "from": "r1-msg-012", "to": "r1-msg-008", "relation": "extends" },
+  { "from": "r1-msg-012", "to": "r1-msg-011", "relation": "extends" }
+]
 ```
 
 ---
 
-This example shows how swarm-discussion progresses and
-what kind of artifacts it generates.
-
-In actual discussions, going through more rounds would be expected
-to reach deeper insights.
+This example demonstrates the improved discussion flow:
+- **Position declarations** prevent anchoring bias
+- **Tension map** ensures structural disagreement
+- **Steel-manning** produces higher quality rebuttals
+- **Quality gates** track discussion health
+- **Argument graph** provides full traceability
+- **Position shift tracking** shows which arguments were actually persuasive
+- **Minority report** preserves dissenting views that weren't refuted
