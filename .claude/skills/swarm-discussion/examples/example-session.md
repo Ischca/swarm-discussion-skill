@@ -195,6 +195,24 @@ Start discussion with the following experts?
 }
 ```
 
+#### Live Progress → User sees:
+
+```
+### Round 1 — Step 1: Position Declarations
+
+**nlp-researcher**: "Hallucination can be substantially reduced through architecture
+improvements, but complete elimination requires a fundamentally different approach"
+(confidence: 0.5)
+**knowledge-engineer**: "Hallucination cannot be solved within the pure neural paradigm;
+integration with structured knowledge bases is necessary" (confidence: 0.7)
+**ml-practitioner**: "Complete elimination is not realistic or necessary; the focus should
+be on detection, mitigation, and communicating uncertainty" (confidence: 0.8)
+
+**Key takeaway**: 3 experts declared positions. Confidence range: 0.5–0.8
+```
+
+---
+
 ### Step 2: Moderator Opening (r1-msg-004)
 
 > I've reviewed all position declarations. The fault lines are clear:
@@ -218,6 +236,20 @@ Start discussion with the following experts?
 >    unacceptable? Is there a domain where your pragmatic approach fails?
 >
 > **Disagreement budget for this round: 4/10**
+
+#### Live Progress → User sees:
+
+```
+### Round 1 — Step 2: Moderator Framing
+
+Moderator identified key fault lines and framed 3 targeted questions for the experts.
+
+**Key takeaway**: Core disagreement #1: Neural paradigm alone vs. structured knowledge
+(NLP Researcher 0.5 vs Knowledge Engineer 0.7). Core disagreement #2: ML Practitioner
+challenges the entire "solving" framing...
+```
+
+---
 
 ### Step 3: Argumentation Phase
 
@@ -284,6 +316,24 @@ Start discussion with the following experts?
 }
 ```
 
+#### Live Progress → User sees:
+
+```
+### Round 1 — Step 3: Expert Arguments
+
+**nlp-researcher**: "Architecture-level solutions can reduce hallucination by 10-100x
+through explicit uncertainty modeling" — references: r1-msg-002, r1-msg-003
+**knowledge-engineer**: "Probabilistic models fundamentally cannot distinguish known facts
+from plausible fabrications without external grounding" — references: r1-msg-001, r1-msg-003
+**ml-practitioner**: "In production, hallucination is a risk management problem, not a
+correctness problem" — references: r1-msg-002, r1-msg-001
+
+**Key takeaway**: 3 arguments filed with 6 cross-references. 2 counterarguments,
+2 supporting arguments.
+```
+
+---
+
 ### Step 4: Contrarian Stress Test (r1-msg-008)
 
 > Looking at the argument graph, I see a dangerous emerging consensus: all three
@@ -321,6 +371,21 @@ Start discussion with the following experts?
 > We don't accept "risk management" for aircraft autopilots — we demand correctness.
 > Why should medical AI be different?
 
+#### Live Progress → User sees:
+
+```
+### Round 1 — Step 4: Contrarian Stress Test
+
+Contrarian targeted the emerging consensus and challenged 3 prior arguments.
+
+**Key takeaway**: "The calibration assumption rests on a shaky foundation. You all
+assume models can learn to distinguish what they know from what they don't. But
+calibration degrades out-of-distribution — exactly where hallucination is most
+dangerous..."
+```
+
+---
+
 ### Step 5: Response Phase (with Position Shift Tracking)
 
 **NLP Researcher (r1-msg-009):**
@@ -355,6 +420,23 @@ Start discussion with the following experts?
   "shiftReason": "The aircraft autopilot analogy (r1-msg-008) exposed that 'risk management' is only acceptable when stakes are bounded"
 }
 ```
+
+#### Live Progress → User sees:
+
+```
+### Round 1 — Step 5: Expert Responses & Position Shifts
+
+**nlp-researcher**: shift=minor → "Architecture improvements can help for in-distribution
+cases, but out-of-distribution hallucination may require external verification"
+**knowledge-engineer**: shift=none
+**ml-practitioner**: shift=minor → "Domain-dependent approach: mitigation sufficient for
+low-stakes; external verification + refusal required for high-stakes domains"
+
+**Key takeaway**: 2 position shift(s) detected! nlp-researcher shifted due to r1-msg-008;
+ml-practitioner shifted due to r1-msg-008
+```
+
+---
 
 ### Step 6: Cross-Domain Perspective (r1-msg-012)
 

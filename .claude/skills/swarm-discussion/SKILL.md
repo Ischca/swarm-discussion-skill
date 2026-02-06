@@ -27,6 +27,7 @@ engaging in "true discussions" through messaging where they challenge and supple
 - **Quality Gates**: Automatic checks prevent premature consensus
 - **Dynamic Expert Generation**: Automatically define appropriate experts based on the topic
 - **Cost-aware Modes**: Choose between deep and lightweight discussion modes
+- **Live Progress Reporting**: Real-time updates shown to user as each discussion step completes
 - **Complete Evidence Preservation**: Save all messages with citation chains
 - **User Participation**: Use AskUserQuestion for direction confirmation
 
@@ -277,12 +278,51 @@ for (const expert of allExperts) {
 
 ### Phase 2: Round Execution (Position → Debate → Convergence Check)
 
+#### Live Progress Reporting
+
+During round execution, the orchestrator MUST report progress to the user after each
+major step completes. This serves two purposes:
+
+1. **User-facing output**: Print a concise markdown summary directly to the conversation
+   so the user sees what's happening in real-time, without waiting for the full round.
+2. **Progress file**: Append to `~/.claude/discussions/{id}/progress.md` so the user
+   can check the file at any time (e.g., from another terminal).
+
+**Progress format** (output directly to the user after each step):
+
+```
+### 📍 Round {N} — Step {step}: {step_name}
+
+{1-3 sentence summary of what just happened}
+
+**Key takeaway**: {most important point from this step}
+```
+
+The orchestrator MUST NOT silently proceed through all steps. Each step's result
+must be surfaced to the user immediately.
+
 ```javascript
 async function executeRound(discussionId, roundNum, roundTopic) {
   const teamName = `discussion-${discussionId}`;
   const manifest = loadManifest(discussionId);
   const experts = loadPersonas(discussionId);
   const mode = manifest.mode;
+
+  // Live progress file path
+  const progressFile = `~/.claude/discussions/${discussionId}/progress.md`;
+
+  // Helper: Report progress to user and append to progress file
+  function reportProgress(step, stepName, summary, keyTakeaway) {
+    const progressEntry = `### Round ${roundNum} — Step ${step}: ${stepName}\n\n` +
+      `${summary}\n\n` +
+      `**Key takeaway**: ${keyTakeaway}\n\n---\n\n`;
+
+    // 1. Print directly to user (output as text in the conversation)
+    output(progressEntry);
+
+    // 2. Append to progress file for async checking
+    Bash({ command: `echo '${escapeForShell(progressEntry)}' >> ${progressFile}` });
+  }
 
   // Track argument graph for this round
   const argumentGraph = [];
@@ -320,6 +360,15 @@ async function executeRound(discussionId, roundNum, roundTopic) {
     });
     allMessages.push(positionDeclarations[positionDeclarations.length - 1]);
   }
+
+  // >>> PROGRESS REPORT: Position Declarations <<<
+  reportProgress(1, "Position Declarations",
+    positionDeclarations.map(d =>
+      `**${d.from}**: "${d.content.position}" (confidence: ${d.content.confidence})`
+    ).join('\n'),
+    `${positionDeclarations.length} experts declared positions. ` +
+    `Confidence range: ${Math.min(...positionDeclarations.map(d => d.content.confidence))}–${Math.max(...positionDeclarations.map(d => d.content.confidence))}`
+  );
 
   // ========== Step 2: Moderator Opening ==========
   // Moderator now has ALL positions and can frame the discussion
@@ -365,6 +414,12 @@ Do NOT present generic angles. Use the position declarations to find genuine fau
 
   // Broadcast to all
   broadcastMessage(teamName, "moderator", moderatorOpening, experts);
+
+  // >>> PROGRESS REPORT: Moderator Opening <<<
+  reportProgress(2, "Moderator Framing",
+    `Moderator identified key fault lines and framed ${mode === "lightweight" ? "1-2" : "2-3"} targeted questions for the experts.`,
+    moderatorOpening.substring(0, 200) + "..."
+  );
 
   // ========== Step 3: Argumentation Phase ==========
   // Dynamic experts argue their positions with CITATIONS
@@ -423,6 +478,16 @@ Do NOT simply agree with others. If you agree, explain what ADDITIONAL risk or n
     broadcastMessage(teamName, expert.id, argument, experts);
   }
 
+  // >>> PROGRESS REPORT: Argumentation <<<
+  reportProgress(3, "Expert Arguments",
+    arguments.map(a =>
+      `**${a.from}**: "${a.content.position}" — references: ${a.references.map(r => r.targetId).join(', ') || 'none'}`
+    ).join('\n'),
+    `${arguments.length} arguments filed with ${argumentGraph.length} cross-references. ` +
+    `${argumentGraph.filter(e => e.relation === 'counters').length} counterarguments, ` +
+    `${argumentGraph.filter(e => e.relation === 'supports').length} supporting arguments.`
+  );
+
   // ========== Step 4: Contrarian Stress Test ==========
   // Contrarian targets the STRONGEST consensus, not the weakest argument
 
@@ -466,6 +531,14 @@ Reference prior messages by ID when challenging them.
   });
 
   broadcastMessage(teamName, "contrarian", contrarianResponse, experts);
+
+  // >>> PROGRESS REPORT: Contrarian Stress Test <<<
+  reportProgress(4, "Contrarian Stress Test",
+    `Contrarian targeted the emerging consensus and challenged ${extractReferences(contrarianResponse).length} prior arguments.`,
+    typeof contrarianResponse === 'string'
+      ? contrarianResponse.substring(0, 200) + "..."
+      : JSON.stringify(contrarianResponse).substring(0, 200) + "..."
+  );
 
   // ========== Step 5: Response Phase ==========
   // Experts respond to Contrarian — must explicitly state if position shifted
@@ -528,6 +601,17 @@ If your position hasn't changed, explain specifically why the Contrarian's argum
     }
   }
 
+  // >>> PROGRESS REPORT: Response Phase <<<
+  reportProgress(5, "Expert Responses & Position Shifts",
+    responses.map(r =>
+      `**${r.from}**: shift=${r.content.positionShift || 'none'}` +
+      (r.content.positionShift !== 'none' ? ` → "${r.content.currentPosition}"` : '')
+    ).join('\n'),
+    positionShifts.length > 0
+      ? `${positionShifts.length} position shift(s) detected! ${positionShifts.map(s => `${s.expert} shifted due to ${s.trigger}`).join('; ')}`
+      : `No position shifts — experts held their ground against the Contrarian's challenge.`
+  );
+
   // ========== Step 6: Cross-Domain Perspective (Standard/Deep only) ==========
   if (mode !== "lightweight") {
     const crossDomainResponse = await Task({
@@ -568,6 +652,14 @@ Reference specific messages by ID that your analogy addresses.
       references: extractReferences(crossDomainResponse),
       timestamp: new Date().toISOString()
     });
+
+    // >>> PROGRESS REPORT: Cross-Domain <<<
+    reportProgress(6, "Cross-Domain Perspective",
+      `Cross-Domain Thinker provided analogies from other fields, referencing ${extractReferences(crossDomainResponse).length} prior messages.`,
+      typeof crossDomainResponse === 'string'
+        ? crossDomainResponse.substring(0, 200) + "..."
+        : JSON.stringify(crossDomainResponse).substring(0, 200) + "..."
+    );
   }
 
   // ========== Step 7: Quality Gate & Convergence Check ==========
@@ -964,6 +1056,7 @@ Propose the next round's topic and framing.
 ```
 ~/.claude/discussions/{discussion-id}/
 ├── manifest.json              # Metadata, personas, tension map, mode
+├── progress.md                # Live progress log (appended after each step)
 ├── personas/                  # Expert definitions (with stakes and blind spots)
 │   ├── expert-1.json
 │   ├── contrarian.json
@@ -1148,6 +1241,14 @@ ${options.instruction}
   - Lightweight: 3-5 Task calls/round
   - Standard: 5-8 Task calls/round
   - Deep: 8-12 Task calls/round
+
+### Live Progress Reporting
+- After each step in a round, the orchestrator MUST output a brief summary to the user
+- This includes: who said what (1-2 sentences), position shifts detected, key takeaways
+- The same information is appended to `progress.md` in the discussion directory
+- Users can also check `~/.claude/discussions/{id}/progress.md` from another terminal
+- Progress output should be **concise** (3-5 lines per step) — not a full dump of the expert's output
+- The goal is to let the user follow along and decide whether to intervene early
 
 ### Quality Over Quantity
 - A 2-round discussion with genuine disagreement beats a 5-round discussion with polite agreement

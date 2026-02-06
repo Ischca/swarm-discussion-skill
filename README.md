@@ -15,6 +15,7 @@ Multiple experts launch as independent subagents and engage in "true discussions
 - **Position Shift Tracking**: Records when and why experts change their minds
 - **Cost-aware Modes**: Deep / Standard / Lightweight modes for different needs
 - **Dynamic Expert Generation**: Automatically define appropriate experts based on the topic
+- **Live Progress Reporting**: Real-time step-by-step updates during discussion rounds
 - **Complete Evidence Preservation**: Save all messages with citation chains
 - **Minority Report**: Dissenting views preserved even when outnumbered
 - **User Participation**: Use `AskUserQuestion` for direction confirmation
@@ -123,6 +124,14 @@ AI agents naturally tend to agree. This skill combats that through:
 - Position shifts record what triggered the change
 - Synthesis cites specific message IDs for every insight
 
+### Live Progress
+
+No more waiting for a full round to finish:
+
+- After each step (position declarations, arguments, contrarian stress test, etc.), a concise summary is printed to the user
+- Same info is appended to `~/.claude/discussions/{id}/progress.md` for async checking
+- Users can follow along in real-time and decide whether to intervene early
+
 ### Quality Control
 
 Each round is scored on 5 dimensions:
@@ -166,6 +175,7 @@ Discussions are saved to `~/.claude/discussions/{id}/`:
 ```
 discussions/{id}/
 ├── manifest.json              # Metadata, tension map, mode
+├── progress.md                # Live progress log (viewable anytime)
 ├── personas/                  # Expert definitions (with stakes & blind spots)
 ├── rounds/                    # Messages with IDs, argument graph, position shifts
 ├── artifacts/                 # Synthesis results
